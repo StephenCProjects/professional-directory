@@ -1,8 +1,39 @@
 body {
-    font-family: Arial, Helvetica, sans-serif;
     margin: 40px;
+    font-family: Arial, Helvetica, sans-serif;
 }
 
 h1 {
     color: #2a6f97;
+}
+
+.container {
+    margin: 0 auto;
+    max-width: 600px;
+}
+
+.search-input {
+    padding: 8px;
+    width: 100%;
+    margin-bottom: 20px;
+    font-size: 16px;
+    border-radius: 5px;
+    border: 1px solid #ccc;
+}
+
+.category {
+    font-weight: 600;
+}
+
+.status {
+    position: relative;
+    font-weight: 600;
+
+    &.available {
+        color: green;
+    }
+
+    &.unavailable {
+        color: red;
+    }
 }

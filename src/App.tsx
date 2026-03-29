@@ -1,44 +1,36 @@
 import React, { useState } from "react";
-import DentistList from "./components/DentistList";
-import { dentists as dentistData } from "./data/dentists";
+import ProfessionalList from "./components/ProfessionalList";
+import { professionals as professionalData } from "./data/professionals";
 
 function App() {
     const [searchTerm, setSearchTerm] = useState("");
-    const [companyName, setCompanyName] = useState("");
 
-    // Filter dentists by name or city
-    const filteredDentists = dentistData.filter((dentist) => {
-        const matchesSearch =
-            dentist.name.toLowerCase().includes(searchTerm.toLowerCase()) ||
-            dentist.city.toLowerCase().includes(searchTerm.toLowerCase());
+    // Filter professionals by name, specialty, company or city
+    const filteredProfessionals = professionalData.filter((professional) => {
+        const term = searchTerm.toLocaleLowerCase();
 
-        const matchesCompany =
-            companyName.trim() === "" || dentist.company?.toLowerCase().includes(companyName.toLowerCase());
-
-        return matchesSearch && matchesCompany;
+        return (
+            professional.name.toLowerCase().includes(term) ||
+            professional.specialty.toLowerCase().includes(term) ||
+            professional.city.toLowerCase().includes(term) ||
+            professional.company?.toLowerCase().includes(term)
+        );
     });
     
     return (
-        <div style={{ maxWidth: "600px", margin: "0 auto" }}>
-            <h1>Dental Practice Directory</h1>
+        <div className="container">
+            <h1>Professional Directory</h1>
             {/* <p>React + Typescript project running successfully.</p> */}
 
             <input
                 type="text"
-                placeholder="Search by name or city..."
-                onChange={(e) => setCompanyName(e.target.value)}
-                style={{
-                    padding: "8px",
-                    width: "100%",
-                    marginBottom: "20px",
-                    fontSize: "16px",
-                    borderRadius: "5px",
-                    border: "1px solid #ccc"
-                }}
+                placeholder="Search by name, specialty, company or city..."
+                onChange={(e) => setSearchTerm(e.target.value)}
+                className="search-input"
             />
 
-            {/* Dentist List */}
-            <DentistList dentists={filteredDentists} />
+            {/* Professional List */}
+            <ProfessionalList professionals={filteredProfessionals} />
         </div>
     );
 }

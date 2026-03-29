@@ -1,7 +1,7 @@
 {
-  "name": "dental-practic-directory",
+  "name": "professional-directory",
   "version": "1.0.0",
-  "description": "",
+  "description": "Searchable professional directory built with React and TypeScript",
   "main": "index.js",
   "scripts": {
     "start": "webpack serve --mode development",
