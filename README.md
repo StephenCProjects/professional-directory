@@ -2,6 +2,8 @@
 
 A searchable directory built with React and TypeScript.
 
+Live Demo: https://professional-directory.vercel.app/
+
 ## Features
 - Search by name, specialty, company, or city
 - Filter by organization
